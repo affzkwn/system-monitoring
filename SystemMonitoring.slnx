@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SystemMonitoring.Collectors/SystemMonitoring.Collectors.csproj" />
+    <Project Path="src/SystemMonitoring.Core/SystemMonitoring.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SystemMonitoring.Tests/SystemMonitoring.Tests.csproj" />
+  </Folder>
+</Solution>
