@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "uG7t650Deuo=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\afifz\\source\\repos\\system-monitoring\\src\\SystemMonitoring.Collectors\\SystemMonitoring.Collectors.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\afifz\\.nuget\\packages\\prometheus-net\\8.2.1\\prometheus-net.8.2.1.nupkg.sha512",
+    "C:\\Users\\afifz\\.nuget\\packages\\prometheus-net.aspnetcore\\8.2.1\\prometheus-net.aspnetcore.8.2.1.nupkg.sha512"
+  ],
+  "logs": []
+}

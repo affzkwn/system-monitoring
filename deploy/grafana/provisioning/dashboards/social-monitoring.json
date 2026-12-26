@@ -1,0 +1,142 @@
+{
+  "uid": "social-monitoring",
+  "title": "Social Account Activity",
+  "description": "Account growth, publishing activity, and collector health for social accounts.",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "tags": ["social", "threads", "monitoring"],
+  "templating": {
+    "list": [
+      {
+        "name": "provider",
+        "label": "Provider",
+        "type": "query",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "query": "label_values(social_account_followers, provider)",
+        "includeAll": true,
+        "allValue": ".*",
+        "refresh": 1
+      },
+      {
+        "name": "account",
+        "label": "Account",
+        "type": "query",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "query": "label_values(social_account_followers{provider=~\"$provider\"}, account_id)",
+        "includeAll": true,
+        "allValue": ".*",
+        "refresh": 1
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Followers",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "orientation": "horizontal", "textMode": "auto", "colorMode": "value", "graphMode": "area" },
+      "targets": [
+        { "refId": "A", "expr": "social_account_followers{provider=~\"$provider\",account_id=~\"$account\"}", "legendFormat": "{{provider}} / {{account_id}}" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Following",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "orientation": "horizontal", "textMode": "auto", "colorMode": "value", "graphMode": "area" },
+      "targets": [
+        { "refId": "A", "expr": "social_account_following{provider=~\"$provider\",account_id=~\"$account\"}", "legendFormat": "{{provider}} / {{account_id}}" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Published Posts",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "orientation": "horizontal", "textMode": "auto", "colorMode": "value", "graphMode": "area" },
+      "targets": [
+        { "refId": "A", "expr": "social_account_posts{provider=~\"$provider\",account_id=~\"$account\"}", "legendFormat": "{{provider}} / {{account_id}}" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Collection Freshness",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s", "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 600 }, { "color": "red", "value": 900 }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "orientation": "horizontal", "textMode": "auto", "colorMode": "value" },
+      "targets": [
+        { "refId": "A", "expr": "time() - social_account_last_fetch_timestamp_seconds{provider=~\"$provider\",account_id=~\"$account\"}", "legendFormat": "{{provider}} / {{account_id}}" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Follower Trend",
+      "type": "timeseries",
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 5 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "social_account_followers{provider=~\"$provider\",account_id=~\"$account\"}", "legendFormat": "followers {{provider}} / {{account_id}}" }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Account Activity",
+      "type": "timeseries",
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 5 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "social_account_posts{provider=~\"$provider\",account_id=~\"$account\"}", "legendFormat": "posts {{provider}} / {{account_id}}" },
+        { "refId": "B", "expr": "social_account_following{provider=~\"$provider\",account_id=~\"$account\"}", "legendFormat": "following {{provider}} / {{account_id}}" }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "24h Follower Change",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area" },
+      "targets": [
+        { "refId": "A", "expr": "social_account_followers{provider=~\"$provider\",account_id=~\"$account\"} - social_account_followers{provider=~\"$provider\",account_id=~\"$account\"} offset 24h", "legendFormat": "{{provider}} / {{account_id}}" }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "24h Post Change",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area" },
+      "targets": [
+        { "refId": "A", "expr": "social_account_posts{provider=~\"$provider\",account_id=~\"$account\"} - social_account_posts{provider=~\"$provider\",account_id=~\"$account\"} offset 24h", "legendFormat": "{{provider}} / {{account_id}}" }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Collector Scrape Health",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 8, "x": 16, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "mappings": [{ "type": "value", "options": { "0": { "text": "Down", "color": "red" }, "1": { "text": "Up", "color": "green" } } }] }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "background", "textMode": "auto" },
+      "targets": [
+        { "refId": "A", "expr": "up{job=\"social-monitoring\"}", "legendFormat": "{{instance}}" }
+      ]
+    }
+  ]
+}

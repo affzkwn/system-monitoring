@@ -1,0 +1,12 @@
+C:\Users\afifz\source\repos\system-monitoring\src\SystemMonitoring.Core\bin\Debug\net10.0\SystemMonitoring.Core.deps.json
+C:\Users\afifz\source\repos\system-monitoring\src\SystemMonitoring.Core\bin\Debug\net10.0\SystemMonitoring.Core.dll
+C:\Users\afifz\source\repos\system-monitoring\src\SystemMonitoring.Core\bin\Debug\net10.0\SystemMonitoring.Core.pdb
+C:\Users\afifz\source\repos\system-monitoring\src\SystemMonitoring.Core\obj\Debug\net10.0\SystemMonitoring.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\afifz\source\repos\system-monitoring\src\SystemMonitoring.Core\obj\Debug\net10.0\SystemMonitoring.Core.AssemblyInfoInputs.cache
+C:\Users\afifz\source\repos\system-monitoring\src\SystemMonitoring.Core\obj\Debug\net10.0\SystemMonitoring.Core.AssemblyInfo.cs
+C:\Users\afifz\source\repos\system-monitoring\src\SystemMonitoring.Core\obj\Debug\net10.0\SystemMonitoring.Core.csproj.CoreCompileInputs.cache
+C:\Users\afifz\source\repos\system-monitoring\src\SystemMonitoring.Core\obj\Debug\net10.0\SystemMonitoring.Core.sourcelink.json
+C:\Users\afifz\source\repos\system-monitoring\src\SystemMonitoring.Core\obj\Debug\net10.0\SystemMonitoring.Core.dll
+C:\Users\afifz\source\repos\system-monitoring\src\SystemMonitoring.Core\obj\Debug\net10.0\refint\SystemMonitoring.Core.dll
+C:\Users\afifz\source\repos\system-monitoring\src\SystemMonitoring.Core\obj\Debug\net10.0\SystemMonitoring.Core.pdb
+C:\Users\afifz\source\repos\system-monitoring\src\SystemMonitoring.Core\obj\Debug\net10.0\ref\SystemMonitoring.Core.dll

@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Repository tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run repository tests
+        run: python -m unittest discover -s tests -p "test_*.py"
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+
+      - name: Restore, build, and test
+        shell: bash
+        run: |
+          targets=()
+          while IFS= read -r -d '' file; do
+            targets+=("$file")
+          done < <(find . -type f \( -name '*.sln' -o -name '*.slnx' \) ! -path './.git/*' -print0)
+
+          if [ "${#targets[@]}" -eq 0 ]; then
+            while IFS= read -r -d '' file; do
+              targets+=("$file")
+            done < <(find . -type f -name '*.csproj' ! -path './.git/*' -print0)
+          fi
+
+          if [ "${#targets[@]}" -eq 0 ]; then
+            echo "No .NET solution or project found; skipping .NET build and tests."
+            exit 0
+          fi
+
+          for target in "${targets[@]}"; do
+            echo "::group::Restore $target"
+            dotnet restore "$target"
+            echo "::endgroup::"
+            echo "::group::Build $target"
+            dotnet build "$target" --configuration Release --no-restore
+            echo "::endgroup::"
+            echo "::group::Test $target"
+            dotnet test "$target" --configuration Release --no-build --no-restore
+            echo "::endgroup::"
+          done
+
+      - name: Audit NuGet packages
+        shell: bash
+        run: |
+          targets=()
+          while IFS= read -r -d '' file; do
+            targets+=("$file")
+          done < <(find . -type f \( -name '*.sln' -o -name '*.slnx' \) ! -path './.git/*' -print0)
+
+          if [ "${#targets[@]}" -eq 0 ]; then
+            while IFS= read -r -d '' file; do
+              targets+=("$file")
+            done < <(find . -type f -name '*.csproj' ! -path './.git/*' -print0)
+          fi
+
+          if [ "${#targets[@]}" -eq 0 ]; then
+            echo "No .NET solution or project found; skipping NuGet audit."
+            exit 0
+          fi
+
+          for target in "${targets[@]}"; do
+            dotnet list "$target" package --vulnerable --include-transitive
+          done
